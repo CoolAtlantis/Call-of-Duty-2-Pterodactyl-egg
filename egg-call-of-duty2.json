@@ -1,0 +1,52 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-12-08T15:03:26+02:00",
+    "name": "Call of Duty 2",
+    "author": "mail@coolatlantis.com",
+    "description": "Call of Duty 2 pterodactyl egg, Cool Atlantis.",
+    "features": [],
+    "docker_images": {
+        "ghcr.io\/pterodactyl\/games:source": "ghcr.io\/pterodactyl\/games:source"
+    },
+    "file_denylist": [],
+    "startup": "LD_LIBRARY_PATH=\"\/home\/container\/libs:$LD_LIBRARY_PATH\" LD_PRELOAD=\"\/home\/container\/libs\/libcod2.so\" \/home\/container\/cod2_lnxded +set net_port {{SERVER_PORT}} +set sv_cracked 0 +set sv_punkbuster 0 +set net_ip 0.0.0.0 +exec {{SERVER_CONFIG}}",
+    "config": {
+        "files": "{}",
+        "startup": "{\r\n    \"done\": \"Common Initialization Complete\",\r\n    \"userInteraction\": []\r\n}",
+        "logs": "{\r\n    \"custom\": true,\r\n    \"location\": \"\/home\/container\/.callofduty2\/main\/games_mp.log\"\r\n}",
+        "stop": "quit"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!\/bin\/bash\r\nmkdir -p \/mnt\/server\/main \/mnt\/server\/libs\r\n\r\ncat << 'EOF' > \/mnt\/server\/README_SETUP.txt\r\nSetup instructions\r\n1. Read the wall of text bellow.\r\n2. Upload \"libcod2.so\" (from https:\/\/github.com\/ibuddieat\/zk_libcod) into \"\/libs\/\" for patches.\r\n*You may need to change permitions to 755 for both libcod and the binary\r\n3. You also need this lib http:\/\/icculus.org\/updates\/cod\/gcc3-libs.tar.bz2, extract and place under \/libs\/, change permitions too.\r\n4. also that one https:\/\/code.launchpad.net\/~ubuntu-security-proposed\/+archive\/ubuntu\/ppa\/+build\/32991370\/+files\/libmysqlclient21_8.0.46-0ubuntu0.24.04.3_i386.deb, extract, place the libs inside\r\n5. then delete on \/libs, the libgcc_s.so and the libgcc_s.so.1\r\nOfficial activition \"README.linux\" file\r\n\r\nCall Of Duty 2(tm)\r\nLinux Multiplayer Server Code\r\nVersion 1.3\r\nReadme\r\nLast update: 2006-06-14\r\n=============================\r\n\r\n!! IMPORTANT !!\r\n Call of Duty 2(tm) Linux Server is NOT SUPPORTED by Activision(r) Customer\r\n Support. Please do not call with any questions related to this free beta\r\n product. There are other channels to aid you listed at the bottom of this\r\n document.\r\n\r\n\r\n===============================================\r\n\r\nTABLE OF CONTENTS\r\n\r\n1. Introduction\r\n2. Upgrading to 1.3.\r\n3. Installation From Scratch\r\n4. Support Channels\r\n5. FreeBSD Note\r\n\r\n===============================================\r\n\r\n\r\n1. Introduction\r\n\r\n This document explains how to install the Call of Duty 2(tm) Linux server\r\n version 1.3. Installation from scratch and upgrading an existing installation\r\n are both covered.\r\n\r\n Usage is very similar to Call of Duty(tm) and United Offensive(tm)... many\r\n of the console commands, command lines, and cvars are identical, so if you\r\n are comfortable maintaining dedicated servers for those games, you will find\r\n this process familiar.\r\n\r\n MOD USERS: PLEASE READ...\r\n  It is recommended that any user modifications that have been\r\n  installed to the Call of Duty 2(tm) directory be removed before\r\n  installing this package. These modifications are not supported\r\n  by Activision(r) and may not be compatible with some of the new\r\n  features that are included. When installing or upgrading a server,\r\n  if problems or unexpected behavior arise, your first step in\r\n  troubleshooting should be to do a clean install with the original\r\n  data files.\r\n\r\n IF YOU HAVE A PROBLEM WITH \"LIBSTDC++.SO.5\" ...\r\n  (This is a frequent-enough problem to merit discussion in the introduction.)\r\n\r\n  If you are reading this, it's probably because you tried to start your Linux\r\n   server and saw this message:\r\n\r\n    .\/cod2_lnxded: error while loading shared libraries: libstdc++.so.5:\r\n     cannot open shared object file: No such file or directory\r\n\r\n  COD2 is a C++ program built with gcc 3.3.4, which means it needs a\r\n  system library specific to gcc 3.3. Older Linux systems won't have\r\n  this installed, and we're starting to see newer Linux distributions that\r\n  don't have this either, since they are supplying an incompatible\r\n  gcc 3.4 version. The good news is that you can drop the needed library\r\n  into your system without breaking anything else.\r\n\r\n  Here is the library you need, if your Linux distribution doesn't supply it:\r\n    http:\/\/icculus.org\/updates\/cod\/gcc3-libs.tar.bz2\r\n\r\n  You want to unpack that somewhere that the dynamic linker will see it\r\n  (if you are sure it won't overwrite any files, you can even use \/lib).\r\n\r\n  The brave can put it in the same directory as the game and run the server\r\n  like this:\r\n     LD_LIBRARY_PATH=$LD_LIBRARY_PATH:. .\/cod2_lnxded\r\n\r\n  Now the server will start.\r\n\r\n2. Upgrading to 1.3\r\n\r\n Just stop the game server, replace cod2_lnxded, etc on your server with the\r\n  files included in this package, and restart the game server.\r\n\r\n\r\n3. Installation From Scratch\r\n\r\n - Get the retail Call of Duty 2(tm) disc(s) (there may be multiple discs\r\n   depending on what edition of the game you have obtained, or perhaps a\r\n   single DVD-ROM disc).\r\n - Copy the contents of disc ones \"Setup\/Data\" directory to wherever you\r\n   want to install the Call of Duty 2(tm) Linux server. There should be a\r\n   \"localization.txt\" file in the root of this directory, and a \"Main\"\r\n   Subdirectory.  Each additional disc should be opened and the contents of\r\n   each \"Data\" folder should be copied over to the existing Main folder. When\r\n   you have copied everything, the final installation size is around 3.5\r\n   gigabytes.\r\n - Alternately, you may install on Windows(r) and copy the installed game to\r\n   your Linux system, but many will opt to skip this step since the data\r\n   files are uncompressed and easily accessible on the discs. Final\r\n   installation size is around 3.5 gigabytes.\r\n - Unpack this archive in the root of the newly-copied tree, so\r\n   \"cod2_lnxded\" is in the same directory as \"localization.txt\". Unlike the\r\n   original Call of Duty(tm), there are not seperate .so files like\r\n   \"game.mp.i386.so\", so don't be concerned when you don't see them.\r\n - Now, run the server:\r\n     cd \/where\/i\/copied\/callofduty2\r\n     .\/cod2_lnxded\r\n\r\n - When you see \"--- Common Initialization Complete ---\", the game\r\n   server has started, but you need to start a map before the server will\r\n   accept connections. At this point, type:\r\n\r\n     map mp_leningrad\r\n\r\n   (\"mp_leningrad\" being a given map's name).\r\n\r\n - Now you should see your server in the in-game browser. You will now want to\r\n   customize your server, but that is beyond the scope of this document.\r\n\r\n\r\n4. Support Channels\r\n\r\n There are a LOT of knobs you can tweak to customize and automate your server,\r\n but it is beyond the scope of this documentation. Please refer to the\r\n admin manuals for any Quake 3(tm) based Multiplayer game (including Quake 3\r\n Arena(tm), Return to Castle Wolfenstein(tm), the original Call of Duty(tm)\r\n and United Offensive(tm), etc) for specifics.\r\n\r\n There is a mailing list for discussion and support of Linux servers for all\r\n of the Call of Duty(tm) games and expansion packs. Hundreds of experienced\r\n server admins and even some of the game's developers monitor this list, and\r\n are eager to help with politely asked questions. Send a blank email to\r\n cod-subscribe@icculus.org to get on the list, and list archives can be seen\r\n at:\r\n\r\n   http:\/\/icculus.org\/cgi-bin\/ezmlm\/ezmlm-cgi?38\r\n\r\n Bug reports should NOT be sent to the list. We have a web-based\r\n bugtracking system for this. If you don't report bugs there, we don't\r\n promise to even be aware of them, let alone fix them! You can find the bug\r\n tracker here:\r\n\r\n   https:\/\/bugzilla.icculus.org\/\r\n\r\n\r\n Also, http:\/\/callofduty.com\/ and http:\/\/infinityward.com\/ may direct you to\r\n important information, documentation and current news about Call of Duty(tm)\r\n titles.\r\n\r\n\r\n5.  FreeBSD users\r\n\r\n This server is known to work on FreeBSD with the Linux binary compatibility\r\n layer. If it doesn't, we consider it a bug and appreciate the report since we\r\n won't necessarily be testing on FreeBSD ourselves. Please note that the\r\n game server requires that you use at least the linux_base-8 package for\r\n binary compatibility (it has a C++ runtime library we now need that previous\r\n linux_base packages don't supply...alternately, see notes about libstdc++ in\r\n this document's introduction if you can't or won't update linux_base).\r\n\r\nEOF\r\n\r\necho \"Setup complete, check README_SETUP.txt\"",
+            "container": "alpine:3.4",
+            "entrypoint": "ash"
+        }
+    },
+    "variables": [
+        {
+            "name": "Config File",
+            "description": "The name of the config file for your server.",
+            "env_variable": "SERVER_CONFIG",
+            "default_value": "dedicated.cfg",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:20",
+            "field_type": "text"
+        },
+        {
+            "name": "Cracked",
+            "description": "Do you want people that haven't bought the game to be able to join your server?\r\nIf you want, set value to 1, if you don't want, leave value to 0.",
+            "env_variable": "SV_CRACKED",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:20",
+            "field_type": "text"
+        }
+    ]
+}
